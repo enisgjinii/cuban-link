@@ -144,7 +144,6 @@ export function ViewerCanvas({ modelFile, settings }: ViewerCanvasProps) {
     setIsLoading(true)
     setError(null)
 
-    const fileURL = URL.createObjectURL(modelFile)
     const fileName = modelFile.name
     const fileExtension = fileName.split(".").pop()?.toLowerCase()
 
@@ -155,57 +154,102 @@ export function ViewerCanvas({ modelFile, settings }: ViewerCanvasProps) {
       return
     }
 
-    // Note: .blend files require special handling and may not work directly
+    // Helper to import a model by URL and run the same success/error handling
+    const importFromUrl = (url: string) => {
+      BABYLON.SceneLoader.ImportMesh(
+        "",
+        "",
+        url,
+        scene,
+        (meshes) => {
+          meshesRef.current = meshes
+
+          // Auto-center and scale the model
+          if (meshes.length > 0) {
+            const boundingInfo = meshes[0].getHierarchyBoundingVectors()
+            const size = boundingInfo.max.subtract(boundingInfo.min)
+            const center = boundingInfo.min.add(size.scale(0.5))
+
+            // Center the model
+            meshes.forEach((mesh) => {
+              mesh.position.subtractInPlace(center)
+            })
+
+            // Scale to fit
+            const maxDimension = Math.max(size.x, size.y, size.z)
+            const scaleFactor = 5 / maxDimension
+            meshes.forEach((mesh) => {
+              mesh.scaling.scaleInPlace(scaleFactor)
+            })
+
+            // Adjust camera
+            if (camera) {
+              camera.setTarget(BABYLON.Vector3.Zero())
+              camera.radius = 8
+            }
+          }
+
+          setIsLoading(false)
+          try {
+            URL.revokeObjectURL(url)
+          } catch (e) {}
+        },
+        null,
+        (scene, message) => {
+          console.error("Error loading model:", message)
+          setError("Failed to load model. Please check the file format.")
+          setIsLoading(false)
+          try {
+            URL.revokeObjectURL(url)
+          } catch (e) {}
+        },
+      )
+    }
+
+    // Create a blob URL for non-.blend files and import directly
+    const originalBlobUrl = URL.createObjectURL(modelFile)
+
     if (fileExtension === "blend") {
-      setError(".blend files require conversion to .glb or .gltf format first.")
-      setIsLoading(false)
+      // Upload .blend to the server to convert to .glb (requires Blender CLI on the server/host).
+      ;(async () => {
+        try {
+          const form = new FormData()
+          form.append("file", modelFile)
+
+          const resp = await fetch("/api/convert-blend", {
+            method: "POST",
+            body: form,
+          })
+
+          if (!resp.ok) {
+            let details = ""
+            try {
+              const json = await resp.json()
+              details = json?.error || json?.details || JSON.stringify(json)
+            } catch (e) {
+              details = await resp.text()
+            }
+            throw new Error(details || "Conversion failed on server.")
+          }
+
+          const blob = await resp.blob()
+          const blobUrl = URL.createObjectURL(blob)
+          importFromUrl(blobUrl)
+        } catch (e: any) {
+          console.error("Blend conversion error:", e)
+          setError("Failed to convert .blend file: " + (e?.message || e))
+          setIsLoading(false)
+          try {
+            URL.revokeObjectURL(originalBlobUrl)
+          } catch (e) {}
+        }
+      })()
+
       return
     }
 
-    BABYLON.SceneLoader.ImportMesh(
-      "",
-      "",
-      fileURL,
-      scene,
-      (meshes) => {
-        meshesRef.current = meshes
-
-        // Auto-center and scale the model
-        if (meshes.length > 0) {
-          const boundingInfo = meshes[0].getHierarchyBoundingVectors()
-          const size = boundingInfo.max.subtract(boundingInfo.min)
-          const center = boundingInfo.min.add(size.scale(0.5))
-
-          // Center the model
-          meshes.forEach((mesh) => {
-            mesh.position.subtractInPlace(center)
-          })
-
-          // Scale to fit
-          const maxDimension = Math.max(size.x, size.y, size.z)
-          const scaleFactor = 5 / maxDimension
-          meshes.forEach((mesh) => {
-            mesh.scaling.scaleInPlace(scaleFactor)
-          })
-
-          // Adjust camera
-          if (camera) {
-            camera.setTarget(BABYLON.Vector3.Zero())
-            camera.radius = 8
-          }
-        }
-
-        setIsLoading(false)
-        URL.revokeObjectURL(fileURL)
-      },
-      null,
-      (scene, message) => {
-        console.error("Error loading model:", message)
-        setError("Failed to load model. Please check the file format.")
-        setIsLoading(false)
-        URL.revokeObjectURL(fileURL)
-      },
-    )
+    // Non-blend: import directly
+    importFromUrl(originalBlobUrl)
   }, [modelFile])
 
   return (
