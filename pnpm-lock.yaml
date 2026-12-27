@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@babylonjs/core':
         specifier: latest
-        version: 8.34.0
+        version: 9.40.0
       '@babylonjs/loaders':
         specifier: latest
-        version: 8.34.0(@babylonjs/core@8.34.0)(babylonjs-gltf2interface@8.34.0)
+        version: 9.40.0(@babylonjs/core@9.40.0)(babylonjs-gltf2interface@9.40.0)
       '@babylonjs/materials':
         specifier: latest
-        version: 8.34.0(@babylonjs/core@8.34.0)
+        version: 9.40.0(@babylonjs/core@9.40.0)
       '@hookform/resolvers':
         specifier: ^3.10.0
         version: 3.10.0(react-hook-form@7.60.0(react@19.2.0))
@@ -109,7 +109,7 @@ importers:
         version: 10.4.20(postcss@8.5.0)
       babylonjs-gltf2interface:
         specifier: latest
-        version: 8.34.0
+        version: 9.40.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -159,8 +159,8 @@ importers:
         specifier: 2.15.4
         version: 2.15.4(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       sonner:
-        specifier: ^1.7.4
-        version: 1.7.4(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+        specifier: ^2.0.8
+        version: 2.0.8(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       tailwind-merge:
         specifier: ^2.5.5
         version: 2.5.5
@@ -213,19 +213,19 @@ packages:
     resolution: {integrity: sha512-Q/N6JNWvIvPnLDvjlE1OUBLPQHH6l3CltCEsHIujp45zQUSSh8K+gHnaEX45yAT1nyngnINhvWtzN+Nb9D8RAQ==}
     engines: {node: '>=6.9.0'}
 
-  '@babylonjs/core@8.34.0':
-    resolution: {integrity: sha512-AEF/Zvs2WeC7ckazLi93GecDvlTc/E1ZZ4IF7O1JvZHtwYHtlQ7G0LuR9iJ9zhz7pkiKb1CV3g9KHWNiCmWt8A==}
+  '@babylonjs/core@9.40.0':
+    resolution: {integrity: sha512-XWjjp31lrA7Oer6OmMdgoQ8Fs1Zwd9NJFhz8m4J/BX84oJ+gmzPaMQbjl2n5bQR0zwk11CFEyAleBonMw8GF3w==}
 
-  '@babylonjs/loaders@8.34.0':
-    resolution: {integrity: sha512-p0qt98TJABg8A2BxLbhOe35d6vq8OjncQ3zouiIMv7WP/I31W6roSPN0kCI5O2qqCBP2HpCt24PofI6FLh/13g==}
+  '@babylonjs/loaders@9.40.0':
+    resolution: {integrity: sha512-Tp91AhdU7nPq1kX+UASKxr4i3kx/SflDSWe6BxhL6YmfTCPKtHJeHW2XRL9wxx5TqLEVitkmbptkbZKxZ3e1aw==}
     peerDependencies:
-      '@babylonjs/core': ^8.0.0
-      babylonjs-gltf2interface: ^8.0.0
+      '@babylonjs/core': ^9.0.0
+      babylonjs-gltf2interface: ^9.0.0
 
-  '@babylonjs/materials@8.34.0':
-    resolution: {integrity: sha512-NaOFdVgjLoQDrHm6prkT0L9lrylTfq0sbhouuFdavOYGYcex27884Z8+H0qCM76glH4zIDiDsoV5iZ2pgv71ug==}
+  '@babylonjs/materials@9.40.0':
+    resolution: {integrity: sha512-DP1EtrbTmtLK3yH3ipnWJkUh2Hc/8xPrsNxAcaR7NqgEqMR7bGmcRM9ORBLQ0EwVC/UbNi7K7q60oOjHM5+Gjw==}
     peerDependencies:
-      '@babylonjs/core': ^8.6.0
+      '@babylonjs/core': ^9.0.0
 
   '@date-fns/tz@1.2.0':
     resolution: {integrity: sha512-LBrd7MiJZ9McsOgxqWX7AaxrDjcFVjWH/tIKJd7pnR7McaslGYOP1QmmiBXdJH/H/yLCT+rcQ7FaPBUxRGUtrg==}
@@ -1262,8 +1262,8 @@ packages:
     peerDependencies:
       postcss: ^8.1.0
 
-  babylonjs-gltf2interface@8.34.0:
-    resolution: {integrity: sha512-S9NTYnnI+shdM1rbZus4FZP0fbOvW4380o0BWL14v21Or/5SKtbtgnbNabUGpiJQ2hDTMeslSj5vXkmlZ/me+g==}
+  babylonjs-gltf2interface@9.40.0:
+    resolution: {integrity: sha512-U2LT67PIHym+lzPEASmxomLbX0YhNZdOAZWgsycr0U0XkRTAyySgc4jVfsL9bUBmIxdzFK0mDwLYp8gR8+Kz7A==}
 
   baseline-browser-mapping@2.8.21:
     resolution: {integrity: sha512-JU0h5APyQNsHOlAM7HnQnPToSDQoEBZqzu/YBlqDnEeymPnZDREeXJA3KBMQee+dKteAxZ2AtvQEvVYdZf241Q==}
@@ -1529,6 +1529,7 @@ packages:
   next@16.0.0:
     resolution: {integrity: sha512-nYohiNdxGu4OmBzggxy9rczmjIGI+TpR5vbKTsE1HqYwNm1B+YSiugSrFguX6omMOKnDHAmBPY4+8TNJk0Idyg==}
     engines: {node: '>=20.9.0'}
+    deprecated: This version has a security vulnerability. Please upgrade to a patched version. See https://nextjs.org/blog/CVE-2025-66478 for more details.
     hasBin: true
     peerDependencies:
       '@opentelemetry/api': ^1.1.0
@@ -1659,6 +1660,7 @@ packages:
   recharts@2.15.4:
     resolution: {integrity: sha512-UT/q6fwS3c1dHbXv2uFgYJ9BMFHu3fwnd7AYZaEQhXuYQ4hgsxLvsUXzGdKeZrW5xopzDCvuA2N41WJ88I7zIw==}
     engines: {node: '>=14'}
+    deprecated: 1.x and 2.x branches are no longer active. Bump to Recharts v3 to receive latest features and bugfixes. See https://github.com/recharts/recharts/wiki/3.0-migration-guide
     peerDependencies:
       react: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -1678,11 +1680,15 @@ packages:
     resolution: {integrity: sha512-FUH39xp3SBPnxWvd5iib1X8XY7J0K0X7d93sie9CJg2PO8/7gmg89Nve6OjItK53/MlAushNNxteBYfM6DEuoA==}
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
 
-  sonner@1.7.4:
-    resolution: {integrity: sha512-DIS8z4PfJRbIyfVFDVnK9rO3eYDtse4Omcm6bt0oEr5/jtLgysmjuBl1frJ9E/EQZrFmKx2A8m/s5s9CRXIzhw==}
+  sonner@2.0.8:
+    resolution: {integrity: sha512-UM/ByIoFra8yzV75n1o0Puu0bw5U/9UNnDacrJNspekBewIfsQ3D6ez1nvlWpt7aTsO6rujQtifBpycwIivqlg==}
     peerDependencies:
+      '@types/react': ^18.0.0 || ^19.0.0
       react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
       react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
@@ -1798,16 +1804,16 @@ snapshots:
 
   '@babel/runtime@7.28.4': {}
 
-  '@babylonjs/core@8.34.0': {}
+  '@babylonjs/core@9.40.0': {}
 
-  '@babylonjs/loaders@8.34.0(@babylonjs/core@8.34.0)(babylonjs-gltf2interface@8.34.0)':
+  '@babylonjs/loaders@9.40.0(@babylonjs/core@9.40.0)(babylonjs-gltf2interface@9.40.0)':
     dependencies:
-      '@babylonjs/core': 8.34.0
-      babylonjs-gltf2interface: 8.34.0
+      '@babylonjs/core': 9.40.0
+      babylonjs-gltf2interface: 9.40.0
 
-  '@babylonjs/materials@8.34.0(@babylonjs/core@8.34.0)':
+  '@babylonjs/materials@9.40.0(@babylonjs/core@9.40.0)':
     dependencies:
-      '@babylonjs/core': 8.34.0
+      '@babylonjs/core': 9.40.0
 
   '@date-fns/tz@1.2.0': {}
 
@@ -2803,7 +2809,7 @@ snapshots:
       postcss: 8.5.0
       postcss-value-parser: 4.2.0
 
-  babylonjs-gltf2interface@8.34.0: {}
+  babylonjs-gltf2interface@9.40.0: {}
 
   baseline-browser-mapping@2.8.21: {}
 
@@ -3199,10 +3205,12 @@ snapshots:
       '@img/sharp-win32-x64': 0.34.4
     optional: true
 
-  sonner@1.7.4(react-dom@19.2.0(react@19.2.0))(react@19.2.0):
+  sonner@2.0.8(@types/react@19.0.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0):
     dependencies:
       react: 19.2.0
       react-dom: 19.2.0(react@19.2.0)
+    optionalDependencies:
+      '@types/react': 19.0.0
 
   source-map-js@1.2.1: {}
 
